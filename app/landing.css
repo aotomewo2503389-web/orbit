@@ -29,17 +29,26 @@ body:not(.in-app) .pblur {
 }
 
 body:not(.in-app) .nav.glass {
-  width: min(var(--landing-width), calc(100% - 2 * var(--landing-gutter)));
-  min-height: 68px;
-  top: 18px;
-  padding: 8px 10px 8px 18px;
-  border: 1px solid rgba(32, 53, 45, .1);
-  border-radius: 18px;
-  background: rgba(255, 254, 250, .94);
-  box-shadow: 0 12px 35px -28px rgba(32, 53, 45, .55);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  filter: grayscale(1);
+  --landing-width: 1160px;
+  --ink: #f3f5fb;
+  --ink-2: #a7b0c2;
+  --line: rgba(223, 231, 255, .13);
+  --glass-strong: #111a2f;
+  --violet: #a8b7ff;
+  width: 100%;
+  min-height: 76px;
+  top: 0;
+  left: 0;
+  transform: none;
+  justify-content: space-between;
+  padding: 10px max(24px, calc((100% - var(--landing-width)) / 2));
+  border: 0;
+  border-bottom: 1px solid rgba(225, 233, 255, .1);
+  border-radius: 0;
+  background: rgba(7, 12, 27, .84);
+  box-shadow: none;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 body:not(.in-app) .nav.glass::before {
@@ -79,13 +88,13 @@ body:not(.in-app) .nav-links > a:hover {
 body:not(.in-app) #v-landing .btn-primary {
   border: 0;
   border-radius: 12px;
-  background: var(--violet);
-  color: #fffefa;
-  box-shadow: 0 5px 12px -7px rgba(32, 75, 55, .8);
+  background: #697ee5;
+  color: #fff;
+  box-shadow: 0 8px 24px -12px rgba(105, 126, 229, .8);
 }
 
 body:not(.in-app) #v-landing .btn-primary:hover {
-  background: #1d503c;
+  background: #7d90f0;
   transform: translateY(-1px);
 }
 
@@ -1142,7 +1151,219 @@ body:not(.in-app) #v-landing footer .fine {
 }
 
   body:not(.in-app) #v-landing {
-    filter: grayscale(1);
+    --canvas: #080d1c;
+    --sky: #0a1021;
+    --alt: #0f172b;
+    --ink: #f3f5fb;
+    --ink-2: #a7b0c2;
+    --line: rgba(223, 231, 255, .13);
+    --fill: rgba(223, 231, 255, .08);
+    --track: rgba(223, 231, 255, .12);
+    --violet: #a8b7ff;
+    --violet-soft: rgba(168, 183, 255, .13);
+    --amber: #bcc7ea;
+    --teal: #9caddb;
+    --glass: rgba(17, 26, 47, .92);
+    --glass-strong: #111a2f;
+    --landing-fill: #d3dcf4;
+    --landing-track: rgba(223, 231, 255, .14);
+    color: var(--ink);
+    color-scheme: dark;
+    background-color: var(--canvas);
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(235, 241, 255, .8) 50%, transparent 100%),
+      radial-gradient(1px 1px at 71% 28%, rgba(235, 241, 255, .65) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 89% 12%, rgba(235, 241, 255, .75) 50%, transparent 100%),
+      radial-gradient(1px 1px at 45% 62%, rgba(235, 241, 255, .55) 50%, transparent 100%),
+      radial-gradient(1px 1px at 25% 82%, rgba(235, 241, 255, .5) 50%, transparent 100%),
+      radial-gradient(ellipse at 82% 10%, rgba(74, 93, 159, .22), transparent 34rem),
+      linear-gradient(180deg, #080d1c 0%, #0c1428 52%, #080d1c 100%);
+    background-size: 190px 190px, 230px 230px, 290px 290px, 250px 250px, 210px 210px, auto, auto;
+  }
+
+  body:not(.in-app) .nav.glass::before {
+    display: none;
+  }
+
+  body:not(.in-app) #v-landing .hero {
+    padding-top: 170px;
+  }
+
+  body:not(.in-app) #v-landing .hero-kicker {
+    border-color: rgba(195, 207, 255, .2);
+    background: rgba(175, 190, 255, .07);
+  }
+
+  body:not(.in-app) #v-landing .hero-product,
+  body:not(.in-app) #v-landing .walkthrough-step,
+  body:not(.in-app) #v-landing .walkthrough-visual,
+  body:not(.in-app) #v-landing .highlight-card,
+  body:not(.in-app) #v-landing footer.glass {
+    border-color: var(--line);
+    background: rgba(17, 26, 47, .88);
+    box-shadow: 0 24px 70px -48px rgba(0, 0, 0, .9);
+  }
+
+  body:not(.in-app) #v-landing .product-window-bar,
+  body:not(.in-app) #v-landing .product-sidebar,
+  body:not(.in-app) #v-landing .product-progress,
+  body:not(.in-app) #v-landing .mock-course,
+  body:not(.in-app) #v-landing .mock-session-card,
+  body:not(.in-app) #v-landing .mock-option,
+  body:not(.in-app) #v-landing .mock-explanation {
+    border-color: var(--line);
+    background: rgba(7, 13, 28, .62);
+  }
+
+  body:not(.in-app) #v-landing .sidebar-link.active,
+  body:not(.in-app) #v-landing .mock-option.correct {
+    border-color: rgba(168, 183, 255, .28);
+    background: rgba(168, 183, 255, .12);
+  }
+
+  body:not(.in-app) #v-landing .course-icon,
+  body:not(.in-app) #v-landing .mock-course > i,
+  body:not(.in-app) #v-landing .mock-session-card > i,
+  body:not(.in-app) #v-landing .mock-option > i,
+  body:not(.in-app) #v-landing .highlight-card > span {
+    background: rgba(168, 183, 255, .12);
+  }
+
+  body:not(.in-app) #v-landing .product-greeting > b {
+    background: rgba(188, 199, 234, .12);
+  }
+
+  body:not(.in-app) #v-landing .product-course,
+  body:not(.in-app) #v-landing .sidebar-profile,
+  body:not(.in-app) #v-landing .mock-topic > i,
+  body:not(.in-app) #v-landing .mock-progress,
+  body:not(.in-app) #v-landing .product-progress > i {
+    border-color: var(--line);
+    background-color: rgba(223, 231, 255, .1);
+  }
+
+  body:not(.in-app) #v-landing .walkthrough,
+  body:not(.in-app) #v-landing .courses-section {
+    background: rgba(12, 19, 38, .82);
+  }
+
+  body:not(.in-app) #v-landing .feature-highlights,
+  body:not(.in-app) #v-landing .faq-section {
+    background: transparent;
+  }
+
+  body:not(.in-app) #v-landing .closing {
+    background: rgba(20, 29, 54, .9);
+  }
+
+  body:not(.in-app) #v-landing .closing::before {
+    background: radial-gradient(ellipse, rgba(119, 139, 218, .16), transparent 68%);
+  }
+
+  body:not(.in-app) #v-landing .nav-links > a,
+  body:not(.in-app) #v-landing .hero-description,
+  body:not(.in-app) #v-landing .hero-actions > span,
+  body:not(.in-app) #v-landing .walkthrough-copy p,
+  body:not(.in-app) #v-landing .highlight-card p,
+  body:not(.in-app) #v-landing .showcase-intro,
+  body:not(.in-app) #v-landing .faq-list details p,
+  body:not(.in-app) #v-landing footer p,
+  body:not(.in-app) #v-landing footer a,
+  body:not(.in-app) #v-landing .product-greeting p,
+  body:not(.in-app) #v-landing .sidebar-label,
+  body:not(.in-app) #v-landing .sidebar-profile small,
+  body:not(.in-app) #v-landing .product-course small,
+  body:not(.in-app) #v-landing .product-window-bar,
+  body:not(.in-app) #v-landing .product-section-label,
+  body:not(.in-app) #v-landing .product-progress > div > span,
+  body:not(.in-app) #v-landing .product-progress > strong small,
+  body:not(.in-app) #v-landing .mock-heading,
+  body:not(.in-app) #v-landing .mock-course small,
+  body:not(.in-app) #v-landing .mock-session-card small,
+  body:not(.in-app) #v-landing .mock-window-top,
+  body:not(.in-app) #v-landing .mock-score span,
+  body:not(.in-app) #v-landing .mock-score small,
+  body:not(.in-app) #v-landing .mock-next {
+    color: var(--ink-2);
+  }
+
+  body:not(.in-app) #v-landing .logo,
+  body:not(.in-app) #v-landing .logo small,
+  body:not(.in-app) #v-landing .nav-links > a:hover,
+  body:not(.in-app) #v-landing .hero h1,
+  body:not(.in-app) #v-landing .hero h1 .ln.soft,
+  body:not(.in-app) #v-landing .section-head h2,
+  body:not(.in-app) #v-landing .walkthrough-copy h3,
+  body:not(.in-app) #v-landing .walkthrough-visual h4,
+  body:not(.in-app) #v-landing .highlight-card h3,
+  body:not(.in-app) #v-landing .faq-list summary,
+  body:not(.in-app) #v-landing .closing h2,
+  body:not(.in-app) #v-landing footer h4,
+  body:not(.in-app) #v-landing .product-greeting h2,
+  body:not(.in-app) #v-landing .product-course,
+  body:not(.in-app) #v-landing .product-progress > div > b {
+    color: var(--ink);
+  }
+
+  body:not(.in-app) #v-landing .hero h1 .ln.soft .hero-line,
+  body:not(.in-app) #v-landing .closing h2 span:last-child {
+    color: #c3ccff;
+  }
+
+  body:not(.in-app) #v-landing .faq-list summary::after {
+    border-color: var(--line);
+    background: rgba(168, 183, 255, .1);
+  }
+
+  body:not(.in-app) #v-landing .product-progress > i span,
+  body:not(.in-app) #v-landing .mock-progress i,
+  body:not(.in-app) #v-landing .mock-topic > i b {
+    background: #9baeff;
+  }
+
+  body:not(.in-app) #v-landing .product-greeting > b,
+  body:not(.in-app) #v-landing .product-avatar,
+  body:not(.in-app) #v-landing .sidebar-profile > i,
+  body:not(.in-app) #v-landing .course-icon,
+  body:not(.in-app) #v-landing .course-icon.ent,
+  body:not(.in-app) #v-landing .course-icon.tmc,
+  body:not(.in-app) #v-landing .mock-course > i,
+  body:not(.in-app) #v-landing .mock-session-card > i,
+  body:not(.in-app) #v-landing .mock-option > i,
+  body:not(.in-app) #v-landing .mock-option.correct b,
+  body:not(.in-app) #v-landing .mock-score strong {
+    color: #c3ccff;
+  }
+
+  body:not(.in-app) #v-landing .product-course em,
+  body:not(.in-app) #v-landing .product-section-label span,
+  body:not(.in-app) #v-landing .mock-heading b,
+  body:not(.in-app) #v-landing .mock-eyebrow,
+  body:not(.in-app) #v-landing .mock-session-card strong,
+  body:not(.in-app) #v-landing .mock-next b,
+  body:not(.in-app) #v-landing .mock-score small {
+    color: #c3ccff;
+  }
+
+  body:not(.in-app) #v-landing .product-layout,
+  body:not(.in-app) #v-landing .lineup .course-tile {
+    color: var(--ink);
+  }
+
+  body:not(.in-app) #v-landing .lineup .course-tile {
+    border-color: var(--line);
+    background: rgba(17, 26, 47, .88);
+    color: var(--ink);
+  }
+
+  @media (max-width: 700px) {
+    body:not(.in-app) .nav.glass {
+      width: 100%;
+      min-height: 64px;
+      top: 0;
+      padding: 8px 18px;
+      border-radius: 0;
+    }
   }
 
 @media (prefers-reduced-motion: reduce) {

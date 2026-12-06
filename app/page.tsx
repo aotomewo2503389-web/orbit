@@ -7,6 +7,8 @@ const customWidth = (width: string): WidthStyle => ({ "--w": width });
 
 export default function HomePage() {
   useEffect(() => {
+    let cancelled = false;
+
     const loadOrbit = async () => {
       const globalWindow = window as Window & { supabase?: unknown };
 
@@ -27,12 +29,26 @@ export default function HomePage() {
         });
       }
 
+      if (cancelled) return;
       await Promise.all([import("../app.js"), import("../landing-interactions.js")]);
     };
 
-    loadOrbit().catch((error: unknown) => {
-      console.error("Orbit could not initialize.", error);
+    let frame = 0;
+    let nextFrame = 0;
+    frame = window.requestAnimationFrame(() => {
+      nextFrame = window.requestAnimationFrame(() => {
+        if (cancelled) return;
+        loadOrbit().catch((error: unknown) => {
+          console.error("Orbit could not initialize.", error);
+        });
+      });
     });
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(frame);
+      window.cancelAnimationFrame(nextFrame);
+    };
   }, []);
 
   return (
