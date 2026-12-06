@@ -1,0 +1,1158 @@
+body:not(.in-app) #v-landing {
+  --landing-width: 1160px;
+  --landing-gutter: clamp(22px, 5.5vw, 78px);
+  --canvas: #f5f5f5;
+  --sky: #f5f5f5;
+  --alt: #e9e9e9;
+  --ink: #242424;
+  --ink-2: #686868;
+  --line: #dcdcdc;
+  --fill: #ededed;
+  --track: #e2e2e2;
+  --violet: #424242;
+  --violet-soft: #e9e9e9;
+  --amber: #777777;
+  --teal: #888888;
+  --glass: #ffffff;
+  --glass-strong: #ffffff;
+  --landing-fill: #e4e4e4;
+  --landing-track: #dddddd;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 86% 13%, rgba(223, 233, 221, .72), transparent 28rem),
+    var(--canvas);
+}
+
+body:not(.in-app) .cosmos,
+body:not(.in-app) .pblur {
+  display: none;
+}
+
+body:not(.in-app) .nav.glass {
+  width: min(var(--landing-width), calc(100% - 2 * var(--landing-gutter)));
+  min-height: 68px;
+  top: 18px;
+  padding: 8px 10px 8px 18px;
+  border: 1px solid rgba(32, 53, 45, .1);
+  border-radius: 18px;
+  background: rgba(255, 254, 250, .94);
+  box-shadow: 0 12px 35px -28px rgba(32, 53, 45, .55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  filter: grayscale(1);
+}
+
+body:not(.in-app) .nav.glass::before {
+  border-radius: inherit;
+}
+
+body:not(.in-app) .nav .logo {
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -.055em;
+}
+
+body:not(.in-app) .nav .logo small {
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+body:not(.in-app) .nav-links {
+  gap: clamp(12px, 2.2vw, 30px);
+}
+
+body:not(.in-app) .nav-links > a {
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+body:not(.in-app) .nav-links > a:hover {
+  color: var(--violet);
+}
+
+body:not(.in-app) #v-landing .btn-primary {
+  border: 0;
+  border-radius: 12px;
+  background: var(--violet);
+  color: #fffefa;
+  box-shadow: 0 5px 12px -7px rgba(32, 75, 55, .8);
+}
+
+body:not(.in-app) #v-landing .btn-primary:hover {
+  background: #1d503c;
+  transform: translateY(-1px);
+}
+
+body:not(.in-app) #v-landing .hero {
+  width: min(100%, 1440px);
+  min-height: min(900px, 100svh);
+  min-height: max(720px, 100svh);
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-content: center;
+  align-items: center;
+  justify-items: stretch;
+  gap: clamp(34px, 5vw, 72px);
+  margin: 0 auto;
+  padding: 145px var(--landing-gutter) 88px;
+  text-align: left;
+}
+
+body:not(.in-app) #v-landing .hero-orbit {
+  z-index: 0;
+  top: auto;
+  right: -14%;
+  bottom: -34%;
+  width: min(68vw, 880px);
+  opacity: .16;
+  transform: none;
+  mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+}
+
+body:not(.in-app) #v-landing .hero-copy {
+  width: 100%;
+  max-width: 570px;
+  justify-self: end;
+}
+
+body:not(.in-app) #v-landing .hero-kicker {
+  width: fit-content;
+  margin: 0 0 24px;
+  padding: 8px 12px;
+  border: 1px solid #d6e2d4;
+  border-radius: 999px;
+  background: rgba(255, 254, 250, .72);
+  color: var(--violet);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+body:not(.in-app) #v-landing .hero h1 {
+  width: 100%;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(52px, 6.3vw, 88px);
+  font-weight: 680;
+  letter-spacing: -.065em;
+  line-height: .99;
+}
+
+body:not(.in-app) #v-landing .hero h1 .ln {
+  padding-bottom: .07em;
+}
+
+body:not(.in-app) #v-landing .hero h1 .ln.soft {
+  color: var(--violet);
+}
+
+body:not(.in-app) #v-landing .hero h1 .hero-line {
+  white-space: normal;
+}
+
+body:not(.in-app) #v-landing .hero h1 .ln.soft .hero-line {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.075em;
+}
+
+body:not(.in-app) #v-landing .hero-description {
+  max-width: 44ch;
+  margin: 22px 0 0;
+  color: var(--ink-2);
+  font-size: clamp(16px, 1.45vw, 19px);
+  font-style: italic;
+  line-height: 1.65;
+}
+
+body:not(.in-app) #v-landing .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+  margin-top: 30px;
+}
+
+body:not(.in-app) #v-landing .hero-actions .btn {
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+body:not(.in-app) #v-landing .hero-actions > span {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+body:not(.in-app) #v-landing .hero-product {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 620px;
+  justify-self: start;
+  overflow: hidden;
+  border: 1px solid #dce4d9;
+  border-radius: 22px;
+  background: #fffefa;
+  box-shadow: 0 35px 90px -50px rgba(32, 53, 45, .55), 0 8px 22px -18px rgba(32, 53, 45, .32);
+  transform: rotate(1deg);
+  animation: landing-fade .75s .2s var(--ease) both;
+}
+
+body:not(.in-app) #v-landing .product-window-bar {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-bottom: 1px solid #edf0e9;
+  color: #78847b;
+  font-size: 11px;
+}
+
+body:not(.in-app) #v-landing .window-dots {
+  display: flex;
+  gap: 5px;
+}
+
+body:not(.in-app) #v-landing .window-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d9e3d6;
+}
+
+body:not(.in-app) #v-landing .window-dots i:first-child {
+  background: #e6a18a;
+}
+
+body:not(.in-app) #v-landing .window-dots i:nth-child(2) {
+  background: #e5c27e;
+}
+
+body:not(.in-app) #v-landing .product-avatar,
+body:not(.in-app) #v-landing .sidebar-profile > i {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e6efe6;
+  color: var(--violet);
+  font-style: normal;
+  font-weight: 700;
+}
+
+body:not(.in-app) #v-landing .product-avatar {
+  width: 26px;
+  height: 26px;
+}
+
+body:not(.in-app) #v-landing .product-layout {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  min-height: 370px;
+}
+
+body:not(.in-app) #v-landing .product-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 20px 12px 14px;
+  border-right: 1px solid #edf0e9;
+  background: #fbfbf6;
+}
+
+body:not(.in-app) #v-landing .product-logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 18px 5px;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -.05em;
+}
+
+body:not(.in-app) #v-landing .product-logo i {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--violet);
+  border-radius: 50%;
+}
+
+body:not(.in-app) #v-landing .sidebar-label,
+body:not(.in-app) #v-landing .product-section-label,
+body:not(.in-app) #v-landing .product-greeting > div > span,
+body:not(.in-app) #v-landing .product-progress > div > span {
+  color: #8a968c;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .09em;
+}
+
+body:not(.in-app) #v-landing .sidebar-label {
+  margin: 0 5px 2px;
+}
+
+body:not(.in-app) #v-landing .sidebar-link {
+  padding: 9px 8px;
+  border-radius: 8px;
+  color: #748077;
+  font-size: 10px;
+}
+
+body:not(.in-app) #v-landing .sidebar-link.active {
+  background: #e8f0e7;
+  color: #27634c;
+  font-weight: 700;
+}
+
+body:not(.in-app) #v-landing .sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 11px 3px 0;
+  border-top: 1px solid #e8ece5;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+body:not(.in-app) #v-landing .sidebar-profile > i {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+
+body:not(.in-app) #v-landing .sidebar-profile small,
+body:not(.in-app) #v-landing .product-course small {
+  display: block;
+  margin-top: 3px;
+  color: #89948b;
+  font-size: 8px;
+  font-weight: 450;
+}
+
+body:not(.in-app) #v-landing .product-main {
+  min-width: 0;
+  padding: 24px 22px;
+}
+
+body:not(.in-app) #v-landing .product-greeting {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+body:not(.in-app) #v-landing .product-greeting h2 {
+  margin: 8px 0 4px;
+  font-size: 19px;
+  font-weight: 680;
+  letter-spacing: -.045em;
+}
+
+body:not(.in-app) #v-landing .product-greeting p {
+  margin: 0;
+  color: #829087;
+  font-size: 10px;
+}
+
+body:not(.in-app) #v-landing .product-greeting > b {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  flex: none;
+  border-radius: 10px;
+  background: #f3eadc;
+  color: #c28a4c;
+}
+
+body:not(.in-app) #v-landing .product-section-label {
+  display: flex;
+  justify-content: space-between;
+  margin: 22px 0 9px;
+}
+
+body:not(.in-app) #v-landing .product-section-label span {
+  color: var(--violet);
+  letter-spacing: 0;
+}
+
+body:not(.in-app) #v-landing .product-course {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 57px;
+  border-top: 1px solid #eef0ea;
+  font-size: 10px;
+}
+
+body:not(.in-app) #v-landing .course-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  flex: none;
+  border-radius: 10px;
+  background: #e9f0e5;
+  color: #49765a;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 750;
+}
+
+body:not(.in-app) #v-landing .course-icon.ent {
+  background: #f5eadf;
+  color: #b47542;
+}
+
+body:not(.in-app) #v-landing .course-icon.tmc {
+  background: #e9ecef;
+  color: #647a8b;
+}
+
+body:not(.in-app) #v-landing .product-course > span {
+  min-width: 0;
+}
+
+body:not(.in-app) #v-landing .product-course small {
+  overflow: hidden;
+  max-width: 190px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body:not(.in-app) #v-landing .product-course em {
+  margin-left: auto;
+  color: var(--violet);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+body:not(.in-app) #v-landing .product-progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #e7ece4;
+  border-radius: 12px;
+  background: #fafbf7;
+}
+
+body:not(.in-app) #v-landing .product-progress > div > b {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+}
+
+body:not(.in-app) #v-landing .product-progress > strong {
+  color: var(--violet);
+  font-size: 18px;
+}
+
+body:not(.in-app) #v-landing .product-progress > strong small {
+  color: #879189;
+  font-size: 8px;
+  font-weight: 500;
+}
+
+body:not(.in-app) #v-landing .product-progress > i {
+  grid-column: 1 / -1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e5ebe2;
+}
+
+body:not(.in-app) #v-landing .product-progress > i span {
+  display: block;
+  width: 67%;
+  height: 100%;
+  border-radius: inherit;
+  background: #7d9c6a;
+}
+
+body:not(.in-app) #v-landing .section {
+  padding: clamp(76px, 9vw, 116px) var(--landing-gutter);
+}
+
+body:not(.in-app) #v-landing .section-head,
+body:not(.in-app) #v-landing .walkthrough-list,
+body:not(.in-app) #v-landing .highlight-grid,
+body:not(.in-app) #v-landing .faq-list {
+  width: min(var(--landing-width), 100%);
+  margin-inline: auto;
+}
+
+body:not(.in-app) #v-landing .section-head {
+  margin-bottom: 34px;
+}
+
+body:not(.in-app) #v-landing .eyebrow {
+  color: var(--violet);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+body:not(.in-app) #v-landing .section-head h2 {
+  color: var(--ink);
+  font-size: clamp(32px, 4.5vw, 56px);
+  font-weight: 680;
+  letter-spacing: -.055em;
+  line-height: 1.04;
+}
+
+body:not(.in-app) #v-landing .walkthrough {
+  background: #eef0e8;
+}
+
+body:not(.in-app) #v-landing .walkthrough-list {
+  display: grid;
+  gap: 14px;
+}
+
+body:not(.in-app) #v-landing .walkthrough-step {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 68px);
+  min-height: 310px;
+  padding: clamp(22px, 4vw, 48px);
+  border: 1px solid #dfe5dc;
+  border-radius: 20px;
+  background: #fbfaf6;
+}
+
+body:not(.in-app) #v-landing .walkthrough-step:nth-child(even) .walkthrough-copy {
+  order: 2;
+}
+
+body:not(.in-app) #v-landing .walkthrough-copy > span {
+  display: inline-flex;
+  width: 38px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #e6efe6;
+  color: var(--violet);
+  font-size: 10px;
+  font-weight: 750;
+}
+
+body:not(.in-app) #v-landing .walkthrough-copy h3 {
+  max-width: 15ch;
+  margin: 20px 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(22px, 2.8vw, 34px);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+
+body:not(.in-app) #v-landing .walkthrough-copy p {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+body:not(.in-app) #v-landing .walkthrough-visual {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid #e2e7df;
+  border-radius: 16px;
+  background: #f5f6ef;
+}
+
+body:not(.in-app) #v-landing .mock-heading,
+body:not(.in-app) #v-landing .mock-course,
+body:not(.in-app) #v-landing .mock-session-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+body:not(.in-app) #v-landing .mock-heading {
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #758279;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .07em;
+}
+
+body:not(.in-app) #v-landing .mock-heading b {
+  color: var(--violet);
+  font-size: 9px;
+  letter-spacing: 0;
+}
+
+body:not(.in-app) #v-landing .mock-course,
+body:not(.in-app) #v-landing .mock-session-card {
+  min-height: 52px;
+  padding: 9px 0;
+  border-top: 1px solid #e5e9e1;
+  font-size: 10px;
+}
+
+body:not(.in-app) #v-landing .mock-course > i,
+body:not(.in-app) #v-landing .mock-session-card > i {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  flex: none;
+  border-radius: 9px;
+  background: #e5eee3;
+  color: var(--violet);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 750;
+}
+
+body:not(.in-app) #v-landing .mock-course span,
+body:not(.in-app) #v-landing .mock-session-card span {
+  min-width: 0;
+}
+
+body:not(.in-app) #v-landing .mock-course small,
+body:not(.in-app) #v-landing .mock-session-card small {
+  display: block;
+  margin-top: 3px;
+  color: #839087;
+  font-size: 8px;
+}
+
+body:not(.in-app) #v-landing .mock-course em {
+  margin-left: auto;
+  color: var(--violet);
+  font-size: 8px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+body:not(.in-app) #v-landing .mock-window-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: -4px 0 18px;
+  color: #89948b;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+
+body:not(.in-app) #v-landing .mock-window-top i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d3ddd1;
+}
+
+body:not(.in-app) #v-landing .mock-window-top span {
+  margin-left: 8px;
+}
+
+body:not(.in-app) #v-landing .mock-eyebrow {
+  margin: 0 0 7px;
+  color: var(--violet);
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: .07em;
+}
+
+body:not(.in-app) #v-landing .walkthrough-visual h4 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -.03em;
+}
+
+body:not(.in-app) #v-landing .mock-session-card strong {
+  margin-left: auto;
+  color: var(--violet);
+}
+
+body:not(.in-app) #v-landing .mock-progress {
+  height: 4px;
+  margin: -7px 0 17px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e1e8df;
+}
+
+body:not(.in-app) #v-landing .mock-progress i {
+  display: block;
+  width: 42%;
+  height: 100%;
+  background: #70926a;
+}
+
+body:not(.in-app) #v-landing .mock-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 35px;
+  margin-top: 6px;
+  padding: 6px 9px;
+  border: 1px solid #e1e6de;
+  border-radius: 8px;
+  background: #fffefa;
+  font-size: 9px;
+}
+
+body:not(.in-app) #v-landing .mock-option > i {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 5px;
+  background: #f0f2eb;
+  color: #68776e;
+  font-size: 8px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+body:not(.in-app) #v-landing .mock-option.correct {
+  border-color: #b9d1b4;
+  background: #edf4e9;
+}
+
+body:not(.in-app) #v-landing .mock-option.correct b {
+  margin-left: auto;
+  color: var(--violet);
+}
+
+body:not(.in-app) #v-landing .mock-explanation {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #e9efe5;
+  font-size: 9px;
+}
+
+body:not(.in-app) #v-landing .mock-explanation span {
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+body:not(.in-app) #v-landing .mock-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 20px;
+}
+
+body:not(.in-app) #v-landing .mock-score strong {
+  color: var(--violet);
+  font-size: 34px;
+  letter-spacing: -.06em;
+}
+
+body:not(.in-app) #v-landing .mock-score span,
+body:not(.in-app) #v-landing .mock-score small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 9px;
+}
+
+body:not(.in-app) #v-landing .mock-score small {
+  margin-top: 4px;
+  color: var(--violet);
+}
+
+body:not(.in-app) #v-landing .mock-topic {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 34px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 11px;
+  font-size: 8px;
+}
+
+body:not(.in-app) #v-landing .mock-topic > i {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e1e8df;
+}
+
+body:not(.in-app) #v-landing .mock-topic > i b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #78976e;
+}
+
+body:not(.in-app) #v-landing .mock-topic > strong {
+  text-align: right;
+}
+
+body:not(.in-app) #v-landing .mock-next {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid #e3e8df;
+  color: #839087;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+
+body:not(.in-app) #v-landing .mock-next b {
+  display: block;
+  margin-top: 6px;
+  color: var(--violet);
+  letter-spacing: 0;
+}
+
+body:not(.in-app) #v-landing .feature-highlights {
+  background: #fbfaf6;
+}
+
+body:not(.in-app) #v-landing .highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+body:not(.in-app) #v-landing .highlight-card {
+  min-height: 205px;
+  padding: 24px;
+  border: 1px solid #e3e7df;
+  border-radius: 16px;
+  background: #fffefa;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+body:not(.in-app) #v-landing .highlight-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 28px -24px rgba(32, 53, 45, .55);
+}
+
+body:not(.in-app) #v-landing .highlight-card > span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 11px;
+  background: #e8f0e5;
+  color: var(--violet);
+  font-size: 14px;
+}
+
+body:not(.in-app) #v-landing .highlight-card h3 {
+  margin: 22px 0 8px;
+  font-size: 16px;
+  font-weight: 680;
+  letter-spacing: -.035em;
+}
+
+body:not(.in-app) #v-landing .highlight-card p,
+body:not(.in-app) #v-landing .showcase-intro {
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+body:not(.in-app) #v-landing .highlight-card p {
+  max-width: 34ch;
+  margin: 0;
+}
+
+body:not(.in-app) #v-landing .courses-section {
+  background: #eef0e8;
+}
+
+body:not(.in-app) #v-landing .courses-section .section-head {
+  align-items: flex-end;
+}
+
+body:not(.in-app) #v-landing .showcase-intro {
+  max-width: 38ch;
+  margin: 0 0 4px;
+  font-style: italic;
+}
+
+body:not(.in-app) #v-landing .lineup {
+  width: min(var(--landing-width), 100%);
+  margin-inline: auto;
+}
+
+body:not(.in-app) #v-landing .faq-section {
+  background: #fbfaf6;
+}
+
+body:not(.in-app) #v-landing .faq-list {
+  border-top-color: var(--line);
+}
+
+body:not(.in-app) #v-landing .faq-list details {
+  border-bottom-color: var(--line);
+}
+
+body:not(.in-app) #v-landing .faq-list summary {
+  font-size: clamp(16px, 1.8vw, 19px);
+  font-weight: 650;
+}
+
+body:not(.in-app) #v-landing .faq-list summary::after {
+  border-color: #d8e1d5;
+  background: #f0f3eb;
+  color: var(--violet);
+}
+
+body:not(.in-app) #v-landing .faq-list details p {
+  color: var(--ink-2);
+}
+
+body:not(.in-app) #v-landing .closing {
+  display: grid;
+  justify-items: center;
+  padding-block: clamp(76px, 10vw, 126px);
+  background: #e6ece2;
+  text-align: center;
+}
+
+body:not(.in-app) #v-landing .closing::before {
+  inset: 12% 20%;
+  background: radial-gradient(ellipse, rgba(255, 254, 250, .9), transparent 68%);
+}
+
+body:not(.in-app) #v-landing .closing h2 {
+  margin: 0 0 30px;
+  color: var(--ink);
+  font-size: clamp(42px, 7vw, 82px);
+  font-weight: 680;
+  letter-spacing: -.065em;
+  line-height: 1;
+}
+
+body:not(.in-app) #v-landing .closing h2 span:last-child {
+  color: var(--violet);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+body:not(.in-app) #v-landing .closing .btn {
+  min-height: 50px;
+  padding-inline: 24px;
+  border-radius: 12px;
+}
+
+body:not(.in-app) #v-landing footer.glass {
+  width: min(var(--landing-width), calc(100% - 2 * var(--landing-gutter)));
+  margin: 22px auto;
+  padding: 34px 38px;
+  border: 1px solid #e0e5dc;
+  border-radius: 18px;
+  background: #fffefa;
+  box-shadow: none;
+}
+
+body:not(.in-app) #v-landing footer h4 {
+  color: var(--ink);
+  font-size: 12px;
+}
+
+body:not(.in-app) #v-landing footer p,
+body:not(.in-app) #v-landing footer a {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+body:not(.in-app) #v-landing footer a:hover {
+  color: var(--violet);
+}
+
+body:not(.in-app) #v-landing footer .fine {
+  border-top-color: var(--line);
+}
+
+@media (max-width: 900px) {
+  body:not(.in-app) #v-landing .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  body:not(.in-app) #v-landing .hero h1 {
+    font-size: clamp(46px, 6.4vw, 66px);
+  }
+
+  body:not(.in-app) #v-landing .product-layout {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  body:not(.in-app) #v-landing .product-sidebar {
+    padding-inline: 8px;
+  }
+
+  body:not(.in-app) #v-landing .product-main {
+    padding: 18px 14px;
+  }
+
+  body:not(.in-app) #v-landing .walkthrough-step {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  body:not(.in-app) .nav.glass {
+    top: 10px;
+    width: calc(100% - 24px);
+    min-height: 60px;
+    padding: 6px 8px 6px 14px;
+    border-radius: 15px;
+  }
+
+  body:not(.in-app) .nav-links {
+    gap: 8px;
+  }
+
+  body:not(.in-app) .nav-links .land-only {
+    display: none;
+  }
+
+  body:not(.in-app) #v-landing .hero {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 38px;
+    padding: 124px 22px 64px;
+  }
+
+  body:not(.in-app) #v-landing .hero-copy {
+    max-width: 580px;
+    justify-self: start;
+  }
+
+  body:not(.in-app) #v-landing .hero h1 {
+    font-size: clamp(46px, 10vw, 70px);
+  }
+
+  body:not(.in-app) #v-landing .hero-product {
+    width: min(100%, 590px);
+    justify-self: center;
+    transform: none;
+  }
+
+  body:not(.in-app) #v-landing .section {
+    padding: 72px 22px;
+  }
+
+  body:not(.in-app) #v-landing .walkthrough-step {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    min-height: 0;
+    padding: 22px;
+  }
+
+  body:not(.in-app) #v-landing .walkthrough-step:nth-child(even) .walkthrough-copy {
+    order: 0;
+  }
+
+  body:not(.in-app) #v-landing .walkthrough-copy h3 {
+    max-width: none;
+    margin-top: 14px;
+  }
+
+  body:not(.in-app) #v-landing .highlight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body:not(.in-app) #v-landing .highlight-card {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  body:not(.in-app) #v-landing .highlight-card h3 {
+    margin-top: 16px;
+  }
+
+  body:not(.in-app) #v-landing footer.glass {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: calc(100% - 24px);
+    padding: 26px 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  body:not(.in-app) #v-landing .hero {
+    padding-inline: 18px;
+  }
+
+  body:not(.in-app) #v-landing .hero h1 {
+    font-size: clamp(40px, 10.4vw, 52px);
+  }
+
+  body:not(.in-app) #v-landing .product-layout {
+    grid-template-columns: 1fr;
+  }
+
+  body:not(.in-app) #v-landing .product-sidebar {
+    display: none;
+  }
+
+  body:not(.in-app) #v-landing .product-main {
+    padding: 20px 16px;
+  }
+
+  body:not(.in-app) #v-landing .section {
+    padding-inline: 18px;
+  }
+
+  body:not(.in-app) #v-landing .highlight-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body:not(.in-app) #v-landing .closing h2 {
+    font-size: clamp(38px, 10vw, 52px);
+  }
+
+  body:not(.in-app) #v-landing footer.glass {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 14px;
+  }
+
+  body:not(.in-app) #v-landing footer > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+  body:not(.in-app) #v-landing {
+    filter: grayscale(1);
+  }
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.in-app) #v-landing .hero-product,
+  body:not(.in-app) #v-landing .highlight-card {
+    animation: none;
+    transition: none;
+  }
+
+  body:not(.in-app) #v-landing .highlight-card:hover {
+    transform: none;
+  }
+}
