@@ -30,7 +30,7 @@ export default function HomePage() {
       }
 
       if (cancelled) return;
-      await Promise.all([import("../app.js"), import("../landing-interactions.js")]);
+      await import("../app.js");
     };
 
     let frame = 0;
@@ -83,7 +83,7 @@ export default function HomePage() {
       </nav>
 
       <main>
-        <section className="view" id="v-boot">
+        <section className="view" id="v-boot" hidden>
           <div className="app-wrap" style={{ justifyContent: "center" }}>
             <div className="panel glass" id="bootPanel"><div className="launch"><div className="planet ringed" /><h2 className="title">Getting things ready</h2></div></div>
           </div>
@@ -91,7 +91,7 @@ export default function HomePage() {
         <section className="view" id="v-signin" hidden>
           <div className="app-wrap" style={{ justifyContent: "center" }}><div className="panel glass" id="signinPanel" style={{ textAlign: "center" }} /></div>
         </section>
-        <section className="view" id="v-landing" hidden>
+        <section className="view" id="v-landing">
           <header className="hero">
             <div className="hero-orbit" aria-hidden="true">
               <svg viewBox="0 0 900 900">
@@ -103,7 +103,7 @@ export default function HomePage() {
             </div>
             <div className="hero-copy">
               <p className="hero-kicker">Exam practice, built around your courses</p>
-              <h1><span className="ln"><span className="hero-line-mount" /></span><span className="ln soft"><span className="hero-line-mount" /></span></h1>
+              <h1><span className="ln"><span className="hero-line">Learn smarter.</span></span><span className="ln soft"><span className="hero-line">one session at a time.</span></span></h1>
               <p className="hero-description">Choose a course, practise the questions that matter, and see what to work on next.</p>
               <div className="hero-actions"><button className="btn btn-primary" id="heroStart" data-start>Get started</button><span>For Covenant University students</span></div>
             </div>

@@ -25,7 +25,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           strategy="beforeInteractive"
         />
       </head>
-      <body className="in-app">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
