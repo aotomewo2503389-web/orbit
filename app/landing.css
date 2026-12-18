@@ -4,12 +4,12 @@ body:not(.in-app) #v-landing {
   --canvas: #f5f5f5;
   --sky: #f5f5f5;
   --alt: #e9e9e9;
-  --ink: #242424;
-  --ink-2: #686868;
-  --line: #dcdcdc;
+  --ink: #f4f4f4;
+  --ink-2: #b9b9b9;
+  --line: rgba(255, 255, 255, .16);
   --fill: #ededed;
   --track: #e2e2e2;
-  --violet: #424242;
+  --violet: #f4f4f4;
   --violet-soft: #e9e9e9;
   --amber: #777777;
   --teal: #888888;
@@ -18,14 +18,52 @@ body:not(.in-app) #v-landing {
   --landing-fill: #e4e4e4;
   --landing-track: #dddddd;
   color: var(--ink);
-  background:
-    radial-gradient(ellipse at 86% 13%, rgba(255, 255, 255, .035), transparent 28rem),
-    var(--canvas);
+  position: relative;
+  z-index: 1;
+  background: transparent;
 }
 
-body:not(.in-app) .cosmos,
+body:not(.in-app) {
+  background: #050505;
+}
+
 body:not(.in-app) .pblur {
   display: none;
+}
+
+body:not(.in-app) .cosmos {
+  display: block;
+  z-index: 0;
+  background: #050505;
+}
+
+body:not(.in-app) .cosmos::before {
+  content: "";
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.9) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 72% 11%, rgba(255,255,255,.7) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 38% 47%, rgba(255,255,255,.65) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 83% 63%, rgba(255,255,255,.8) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 24% 78%, rgba(255,255,255,.55) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 58% 88%, rgba(255,255,255,.75) 0 1px, transparent 1.5px);
+  background-size: 260px 260px, 330px 330px, 410px 410px, 290px 290px, 370px 370px, 450px 450px;
+  opacity: .8;
+}
+
+body:not(.in-app) .cosmos::after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 32%, rgba(255,255,255,.75) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 64% 36%, rgba(255,255,255,.65) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 91% 82%, rgba(255,255,255,.7) 0 1.1px, transparent 1.7px);
+  background-size: 520px 520px, 610px 610px, 480px 480px;
+  opacity: .55;
 }
 
 body:not(.in-app) .nav.glass {
@@ -49,6 +87,19 @@ body:not(.in-app) .nav.glass {
   box-shadow: none;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+}
+
+body:not(.in-app) .nav-back,
+body:not(.in-app) .nav-links > a,
+body:not(.in-app) .nav-install,
+body:not(.in-app) #navProfile,
+body:not(.in-app) #navTheme,
+body:not(.in-app) #navOut {
+  display: none !important;
+}
+
+body:not(.in-app) .nav-links {
+  margin-left: auto;
 }
 
 body:not(.in-app) .nav.glass::before {
@@ -117,11 +168,11 @@ body:not(.in-app) #v-landing .hero {
   width: min(100%, 1440px);
   min-height: min(900px, 100svh);
   min-height: max(720px, 100svh);
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  grid-template-columns: 1fr;
   align-content: center;
   align-items: center;
-  justify-items: stretch;
-  gap: clamp(34px, 5vw, 72px);
+  justify-items: center;
+  gap: 0;
   margin: 0 auto;
   padding: 145px var(--landing-gutter) 88px;
   text-align: left;
@@ -141,8 +192,9 @@ body:not(.in-app) #v-landing .hero-orbit {
 
 body:not(.in-app) #v-landing .hero-copy {
   width: 100%;
-  max-width: 570px;
-  justify-self: end;
+  max-width: 900px;
+  justify-self: center;
+  text-align: center;
 }
 
 body:not(.in-app) #v-landing .hero-kicker {
@@ -156,8 +208,9 @@ body:not(.in-app) #v-landing .hero-kicker {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .06em;
-  text-align: left;
+  text-align: center;
   text-transform: uppercase;
+  margin-inline: auto;
 }
 
 body:not(.in-app) #v-landing .hero h1 {
@@ -165,7 +218,7 @@ body:not(.in-app) #v-landing .hero h1 {
   margin: 0;
   color: var(--ink);
   font-family: var(--display);
-  font-size: clamp(52px, 6.3vw, 88px);
+  font-size: clamp(72px, 8.5vw, 120px);
   font-weight: 680;
   letter-spacing: -.065em;
   line-height: .99;
@@ -192,17 +245,19 @@ body:not(.in-app) #v-landing .hero h1 .ln.soft .hero-line {
 
 body:not(.in-app) #v-landing .hero-description {
   max-width: 44ch;
-  margin: 22px 0 0;
+  margin: 22px auto 0;
   color: var(--ink-2);
   font-size: clamp(16px, 1.45vw, 19px);
   font-style: italic;
   line-height: 1.65;
+  text-align: center;
 }
 
 body:not(.in-app) #v-landing .hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 16px 20px;
   margin-top: 30px;
 }
@@ -542,7 +597,7 @@ body:not(.in-app) #v-landing .section-head h2 {
 }
 
 body:not(.in-app) #v-landing .walkthrough {
-  background: #eef0e8;
+  background: transparent;
 }
 
 body:not(.in-app) #v-landing .walkthrough-list {
@@ -851,7 +906,7 @@ body:not(.in-app) #v-landing .mock-next b {
 }
 
 body:not(.in-app) #v-landing .feature-highlights {
-  background: #fbfaf6;
+  background: transparent;
 }
 
 body:not(.in-app) #v-landing .highlight-grid {
@@ -905,7 +960,7 @@ body:not(.in-app) #v-landing .highlight-card p {
 }
 
 body:not(.in-app) #v-landing .courses-section {
-  background: #eef0e8;
+  background: transparent;
 }
 
 body:not(.in-app) #v-landing .courses-section .section-head {
@@ -924,7 +979,7 @@ body:not(.in-app) #v-landing .lineup {
 }
 
 body:not(.in-app) #v-landing .faq-section {
-  background: #fbfaf6;
+  background: transparent;
 }
 
 body:not(.in-app) #v-landing .faq-list {
@@ -954,7 +1009,7 @@ body:not(.in-app) #v-landing .closing {
   display: grid;
   justify-items: center;
   padding-block: clamp(76px, 10vw, 126px);
-  background: #e6ece2;
+  background: transparent;
   text-align: center;
 }
 
@@ -989,9 +1044,11 @@ body:not(.in-app) #v-landing footer.glass {
   width: min(var(--landing-width), calc(100% - 2 * var(--landing-gutter)));
   margin: 22px auto;
   padding: 34px 38px;
-  border: 1px solid #e0e5dc;
-  border-radius: 18px;
-  background: #fffefa;
+  border: 0;
+  border-top: 1px solid rgba(255,255,255,.12);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   box-shadow: none;
 }
 
@@ -1016,12 +1073,12 @@ body:not(.in-app) #v-landing footer .fine {
 
 @media (max-width: 900px) {
   body:not(.in-app) #v-landing .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 28px;
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
   body:not(.in-app) #v-landing .hero h1 {
-    font-size: clamp(46px, 6.4vw, 66px);
+    font-size: clamp(58px, 9vw, 86px);
   }
 
   body:not(.in-app) #v-landing .product-layout {
@@ -1072,7 +1129,7 @@ body:not(.in-app) #v-landing footer .fine {
   }
 
   body:not(.in-app) #v-landing .hero h1 {
-    font-size: clamp(46px, 10vw, 70px);
+    font-size: clamp(52px, 12vw, 76px);
   }
 
   body:not(.in-app) #v-landing .hero-product {
@@ -1128,7 +1185,7 @@ body:not(.in-app) #v-landing footer .fine {
   }
 
   body:not(.in-app) #v-landing .hero h1 {
-    font-size: clamp(40px, 10.4vw, 52px);
+    font-size: clamp(46px, 13vw, 64px);
   }
 
   body:not(.in-app) #v-landing .product-layout {
@@ -1184,16 +1241,8 @@ body:not(.in-app) #v-landing footer .fine {
     --landing-track: rgba(255, 255, 255, .14);
     color: var(--ink);
     color-scheme: dark;
-    background-color: var(--canvas);
-    background-image:
-      radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, .8) 50%, transparent 100%),
-      radial-gradient(1px 1px at 71% 28%, rgba(255, 255, 255, .65) 50%, transparent 100%),
-      radial-gradient(1.5px 1.5px at 89% 12%, rgba(255, 255, 255, .75) 50%, transparent 100%),
-      radial-gradient(1px 1px at 45% 62%, rgba(255, 255, 255, .55) 50%, transparent 100%),
-      radial-gradient(1px 1px at 25% 82%, rgba(255, 255, 255, .5) 50%, transparent 100%),
-      radial-gradient(ellipse at 82% 10%, rgba(255, 255, 255, .045), transparent 34rem),
-      linear-gradient(180deg, #050505 0%, #0c0c0c 52%, #050505 100%);
-    background-size: 190px 190px, 230px 230px, 290px 290px, 250px 250px, 210px 210px, auto, auto;
+    background: transparent !important;
+    background-image: none !important;
   }
 
   body:not(.in-app) .nav.glass::before {
@@ -1215,7 +1264,7 @@ body:not(.in-app) #v-landing footer .fine {
   body:not(.in-app) #v-landing .highlight-card,
   body:not(.in-app) #v-landing footer.glass {
     border-color: var(--line);
-    background: rgba(17, 17, 17, .92);
+    background: transparent;
     box-shadow: 0 24px 70px -48px rgba(0, 0, 0, .9);
   }
 
@@ -1259,7 +1308,7 @@ body:not(.in-app) #v-landing footer .fine {
 
   body:not(.in-app) #v-landing .walkthrough,
   body:not(.in-app) #v-landing .courses-section {
-    background: rgba(12, 12, 12, .82);
+    background: transparent;
   }
 
   body:not(.in-app) #v-landing .feature-highlights,
@@ -1268,7 +1317,7 @@ body:not(.in-app) #v-landing footer .fine {
   }
 
   body:not(.in-app) #v-landing .closing {
-    background: rgba(20, 20, 20, .92);
+    background: transparent;
   }
 
   body:not(.in-app) #v-landing .closing::before {

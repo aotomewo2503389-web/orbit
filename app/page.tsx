@@ -69,7 +69,6 @@ export default function HomePage() {
         <div className="nav-links">
           <a href="#how" className="land-only">How it works</a>
           <a href="#courses" className="land-only">Courses</a>
-          <a href="#faq" className="land-only">FAQ</a>
           <button className="btn btn-primary" id="navStart" hidden>Get started</button>
           <button className="btn btn-soft nav-install" id="navInstall" type="button" hidden>Install app</button>
           <button className="btn btn-soft" id="navProfile" type="button" hidden>Profile</button>
@@ -93,26 +92,11 @@ export default function HomePage() {
         </section>
         <section className="view" id="v-landing">
           <header className="hero">
-            <div className="hero-orbit" aria-hidden="true">
-              <svg viewBox="0 0 900 900">
-                <circle className="ring" cx="450" cy="450" r="210" /><circle className="ring r2" cx="450" cy="450" r="320" /><circle className="ring r3" cx="450" cy="450" r="430" />
-                <g className="spin"><circle cx="660" cy="450" r="16" fill="var(--violet)" /></g>
-                <g className="spin s2"><circle cx="450" cy="130" r="10" fill="var(--amber)" /></g>
-                <g className="spin" style={{ animationDuration: "90s" }}><circle cx="20" cy="450" r="7" fill="var(--teal)" /></g>
-              </svg>
-            </div>
             <div className="hero-copy">
               <p className="hero-kicker">Exam practice, built around your courses</p>
               <h1><span className="ln"><span className="hero-line">Learn smarter.</span></span><span className="ln soft"><span className="hero-line">one session at a time.</span></span></h1>
               <p className="hero-description">Choose a course, practise the questions that matter, and see what to work on next.</p>
               <div className="hero-actions"><button className="btn btn-primary" id="heroStart" data-start>Get started</button><span>For Covenant University students</span></div>
-            </div>
-            <div className="hero-product" role="img" aria-label="Orbit course dashboard preview showing GST211, ENT211 and TMC211">
-              <div className="product-window-bar"><span className="window-dots"><i /><i /><i /></span><span>orbit.study</span><span className="product-avatar">A</span></div>
-              <div className="product-layout">
-                <aside className="product-sidebar"><span className="product-logo"><i /> orbit</span><span className="sidebar-label">YOUR SPACE</span><span className="sidebar-link active">◫ &nbsp; My courses</span><span className="sidebar-link">◷ &nbsp; Recent practice</span><span className="sidebar-link">⌁ &nbsp; Progress</span><div className="sidebar-profile"><i>A</i><span>Alex Morgan<small>200 level</small></span></div></aside>
-                <div className="product-main"><div className="product-greeting"><div><span>MONDAY, 9 JUNE</span><h2>Good morning, Alex.</h2><p>Ready to make a little progress?</p></div><b>☼</b></div><div className="product-section-label">YOUR COURSES <span>See all →</span></div><div className="product-course-list"><div className="product-course"><i className="course-icon gst">G</i><span><b>GST211</b><small>Philosophy, Logic and Human Existence</small></span><em>Continue →</em></div><div className="product-course"><i className="course-icon ent">E</i><span><b>ENT211</b><small>Entrepreneurial Development</small></span><em>Start →</em></div><div className="product-course"><i className="course-icon tmc">T</i><span><b>TMC211</b><small>Success Parameters</small></span><em>Start →</em></div></div><div className="product-progress"><div><span>THIS WEEK</span><b>You're building a good rhythm.</b></div><strong>4 <small>sessions</small></strong><i><span /></i></div></div>
-              </div>
             </div>
           </header>
           <section className="section walkthrough" id="how">

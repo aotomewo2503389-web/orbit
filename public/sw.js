@@ -1,5 +1,5 @@
-const CACHE_NAME = "orbit-shell-v2";
-const APP_SHELL = ["/", "/manifest.webmanifest", "/orbit-pwa-icon-192.png", "/orbit-pwa-icon-512.png", "/orbit-pwa-icon-maskable-512.png"];
+const CACHE_NAME = "orbit-shell-v3";
+const APP_SHELL = ["/manifest.webmanifest", "/orbit-pwa-icon-192.png", "/orbit-pwa-icon-512.png", "/orbit-pwa-icon-maskable-512.png"];
 const STATIC_ASSET = /\.(?:css|js|json|svg|png|jpe?g|webmanifest|woff2?)$/i;
 
 self.addEventListener("install", event => {
@@ -24,18 +24,7 @@ self.addEventListener("fetch", event => {
   if(request.method !== "GET" || url.origin !== self.location.origin) return;
 
   if(request.mode === "navigate"){
-    event.respondWith((async () => {
-      const cache = await caches.open(CACHE_NAME);
-      try{
-        const response = await fetch(request);
-        if(response.ok && !url.search && url.pathname === "/") await cache.put("/", response.clone());
-        return response;
-      }catch(error){
-        const cached = await cache.match("/");
-        if(cached) return cached;
-        throw error;
-      }
-    })());
+    event.respondWith(fetch(new Request(request, { cache: "no-store" })));
     return;
   }
 
