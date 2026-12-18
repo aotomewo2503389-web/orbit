@@ -91,7 +91,7 @@ body.in-app .nav-back{display:inline-flex}
 @media (max-width:720px){.nav-links .land-only{display:none}.nav .logo small{display:none}.theme-toggle{width:64px}.theme-toggle[aria-pressed="true"] .theme-toggle-thumb{transform:translateX(22px)}}
 
 main{position:relative;z-index:1}
-.view{min-height:100vh}
+.view{position:relative;z-index:1;min-height:100vh}
 
 /* Landing */
 .hero{position:relative;min-height:100vh;display:grid;align-items:end;padding:140px clamp(20px,5vw,72px) clamp(48px,8vh,96px);overflow:hidden}

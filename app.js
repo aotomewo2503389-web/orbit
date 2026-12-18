@@ -391,6 +391,11 @@ function renderGrid(){
   }).join("") : `<p class="grid-empty">No ${esc(program)} ${esc(level)} courses match “${esc($("courseSearch").value.trim())}”.</p>`;
   $("grid").querySelectorAll(".ccard").forEach(b => b.addEventListener("click", () => openCoursePage(b.dataset.code)));
 }
+function openCoursePage(code){
+  if(!COURSES.some(course => course.code === code)) return;
+  activeCourse = code;
+  go("v-course", {instant:true});
+}
 function filterCourses(event){
   event.preventDefault();
   renderGrid();

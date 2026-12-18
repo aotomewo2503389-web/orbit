@@ -95,7 +95,7 @@ export default function HomePage() {
             <div className="hero-copy">
               <h1><span className="ln"><span className="hero-line">Learn smarter.</span></span><span className="ln soft"><span className="hero-line">one session at a time.</span></span></h1>
               <p className="hero-description">Choose a course, practise the questions that matter, and see what to work on next.</p>
-              <div className="hero-actions"><button className="btn btn-primary" id="heroStart" data-start>Get started</button><span>For Covenant University students</span></div>
+              <div className="hero-actions"><button className="btn btn-primary" id="heroStart" data-start>Get started</button><span>For university students</span></div>
             </div>
           </header>
           <section className="section walkthrough" id="how">
