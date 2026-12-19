@@ -198,7 +198,6 @@ function go(id, opts = {}){
     current = id;
     document.body.classList.toggle("in-app", id !== "v-landing");
     $("navStart").hidden = id !== "v-landing";
-    $("navTheme").hidden = !authed;
     $("navOut").hidden = !authed;
     $("navProfile").hidden = !authed || !hasCompletedOnboarding() || id === "v-practice" || id === "v-duel";
     $("navBack").hidden = !viewHistory.length || id === "v-boot";
@@ -225,9 +224,11 @@ function setTheme(theme, persist = true){
   const selected = theme === "dark" ? "dark" : "light";
   document.documentElement.dataset.theme = selected;
   const toggle = $("navTheme"), dark = selected === "dark";
-  toggle.setAttribute("aria-pressed", String(dark));
-  toggle.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} mode`);
-  toggle.title = `Switch to ${dark ? "light" : "dark"} mode`;
+  if(toggle){
+    toggle.setAttribute("aria-pressed", String(dark));
+    toggle.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} mode`);
+    toggle.title = `Switch to ${dark ? "light" : "dark"} mode`;
+  }
   if(persist){
     try{ localStorage.setItem("orbit-theme", selected); }
     catch(error){ console.warn("Orbit couldn’t save the theme preference", error); }
@@ -237,9 +238,6 @@ document.querySelectorAll("[data-theme-set]").forEach(a => a.addEventListener("c
   e.preventDefault();
   setTheme(a.dataset.themeSet);
 }));
-$("navTheme").addEventListener("click", () => {
-  setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-});
 let pendingInstallPrompt = null;
 const installButton = $("navInstall");
 window.addEventListener("beforeinstallprompt", event => {
