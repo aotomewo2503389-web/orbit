@@ -36,13 +36,14 @@ body.in-app {
   color: #f4f4f4;
 }
 
-/* Keep the shared navigation and sign-in panel on the same starfield palette. */
-body.in-app:has(:is(#v-signin, #v-boot):not([hidden])) {
+/* Match the shared navigation to the active starfield view. */
+body.in-app:has(:is(#v-signin, #v-boot, #v-system):not([hidden])) {
   color-scheme: dark;
   --sky: #050505;
   --ink: #f7f7f8;
   --ink-2: #bebec5;
   --violet: #eeeef2;
+  --violet-soft: #222228;
   --bad: #ff9999;
   --glass: rgba(19, 19, 22, .86);
   --glass-strong: #29292e;
@@ -50,6 +51,31 @@ body.in-app:has(:is(#v-signin, #v-boot):not([hidden])) {
   --rim: rgba(255, 255, 255, .06);
   --rim-low: transparent;
   color: var(--ink);
+}
+
+#v-system .ccard,
+#v-system .course-university,
+#v-system .course-search input {
+  background: var(--glass);
+}
+
+#v-system .course-search input::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+#v-system .ccard:is(:hover, :focus-visible),
+#v-system .course-search .btn:hover {
+  background: var(--glass-strong);
+  border-color: var(--ink-2);
+}
+
+#v-system .sys-band ellipse {
+  stroke: rgba(255, 255, 255, .22);
+}
+
+#v-system .sys-band circle:first-of-type {
+  filter: drop-shadow(0 0 14px rgba(220, 220, 255, .32));
 }
 
 body.in-app :is(#signinPanel, #bootPanel) .planet {
