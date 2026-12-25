@@ -87,6 +87,12 @@ export default function HomePage() {
         </section>
         <section className="view" id="v-landing">
           <header className="hero">
+            <div className="orbital-scene" aria-hidden="true">
+              <div className="orbit-path"><i /></div>
+              <div className="orbit-path"><i /></div>
+              <div className="orbit-path"><i /></div>
+              <div className="planet-horizon" />
+            </div>
             <div className="hero-copy">
               <h1><span className="ln"><span className="hero-line">Learn smarter.</span></span><span className="ln soft"><span className="hero-line">one session at a time.</span></span></h1>
               <p className="hero-description">Choose a course, practise the questions that matter, and see what to work on next.</p>

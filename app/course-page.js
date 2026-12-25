@@ -13,7 +13,7 @@ export async function renderDedicatedCoursePage(code, api) {
   if(prefs.focus === "weak" && !weak.length) prefs.focus = "all";
 
   const sourceOptions = [
-    ["all", api.NOTE_BANK_COURSES.has(code) ? "All questions" : "All"],
+    ["all", code === "PHY211" ? "Current notes" : api.NOTE_BANK_COURSES.has(code) ? "All questions" : "All"],
     ...(api.realBank[code] ? [["past","Past questions"]] : []),
     ...(topics.length ? [["topic","A topic"]] : [])
   ];
@@ -40,7 +40,7 @@ export async function renderDedicatedCoursePage(code, api) {
         <div class="course-university"><img src="/universities/covenant-university.jpeg" alt=""><span>Covenant University</span></div>
         <p class="eyebrow">${api.esc(course.code)} · COURSE SPACE</p>
         <h1 class="course-title">${api.esc(course.name || "Course practice")}</h1>
-        <p class="course-lede">A focused space for your ${api.esc(course.code)} revision. Choose a quick warm-up or shape a session around the way you want to study.</p>
+        <p class="course-lede">${code === "PHY211" ? "Practise questions from your current PHY211 lecture notes on relativity, blackbody radiation and wave functions." : `A focused space for your ${api.esc(course.code)} revision. Choose a quick warm-up or shape a session around the way you want to study.`}</p>
         <button class="btn btn-primary course-warmup" type="button" data-course-start="warmup">Start 10-minute warm-up <span aria-hidden="true">↗</span></button>
       </div>
       <div class="course-hero-mark">${api.courseMark(course, "course-mark--large")}<span>${api.esc(course.code)}</span><small>${course.credits === undefined ? "Course practice" : `${course.credits} credits`}</small></div>

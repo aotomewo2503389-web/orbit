@@ -1504,3 +1504,142 @@ body:not(.in-app) #v-landing footer .fine {
     transform: none;
   }
 }
+
+/* Keep the orbit tracks clear of the headline and controls. */
+body:not(.in-app) #v-landing .hero {
+  padding-block: clamp(132px, 18svh, 180px) clamp(146px, 19svh, 200px);
+}
+
+body:not(.in-app) #v-landing .hero-copy {
+  justify-self: center;
+}
+
+.orbital-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent 6%, black 20%, black 92%, transparent),
+    radial-gradient(ellipse 50% 40%, transparent 55%, black 92%);
+  mask-composite: intersect;
+}
+
+.orbit-path {
+  position: absolute;
+  inset: 18% 5%;
+  border: 1px solid rgb(205 219 255 / 19%);
+  border-radius: 50%;
+  transform: rotate(-14deg);
+  --period: 42s;
+  --phase: -23s;
+}
+
+.orbit-path:nth-child(2) {
+  inset: 13% -4%;
+  opacity: .65;
+  --period: 65s;
+  --phase: -60s;
+}
+
+.orbit-path:nth-child(3) {
+  inset: 22% -9%;
+  transform: rotate(13deg);
+  opacity: .45;
+  --period: 54s;
+  --phase: -34s;
+}
+
+.orbit-path i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 5px white, 0 0 16px 4px #aecaff88;
+  offset-path: ellipse(50% 50% at center);
+  offset-distance: 54%;
+}
+
+.orbit-path i::before {
+  content: "";
+  position: absolute;
+  right: 50%;
+  top: 4px;
+  width: clamp(26px, 4vw, 64px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, white);
+  transform: rotate(-3deg);
+  transform-origin: right;
+}
+
+.planet-horizon {
+  position: absolute;
+  top: calc(100% - clamp(84px, 12svh, 132px));
+  left: -22%;
+  width: 144%;
+  height: 85%;
+  border-radius: 50%;
+  background: #050505;
+  box-shadow: 0 -1px 1px #d8e3ff, 0 -5px 18px #afc5ff55,
+    0 -24px 84px #8caaff33, inset 0 10px 36px #b4cbff22;
+}
+
+.planet-horizon::before {
+  content: "";
+  position: absolute;
+  inset: -52px 25% auto;
+  height: 104px;
+  background: radial-gradient(ellipse closest-side, #fff 0%, #ccddff88 5%, #96baff33 30%, transparent);
+}
+
+@media (max-width: 800px) {
+  .orbital-scene {
+    mask-image: linear-gradient(transparent 6%, black 18%, transparent 28% 68%, black 82% 92%, transparent);
+  }
+  .orbit-path { inset: 17% -14%; transform: rotate(-24deg); }
+  .orbit-path:nth-child(2) { inset: 13% -24%; transform: rotate(-24deg); }
+  .orbit-path:nth-child(3) { inset: 20% -20%; transform: rotate(22deg); }
+  .planet-horizon { height: 48%; }
+}
+
+#v-landing .walkthrough-visual.reveal.in {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-path i {
+    animation: trace-orbit var(--period) linear var(--phase) infinite;
+  }
+
+  .planet-horizon::before {
+    animation: horizon-light 12s ease-in-out infinite alternate;
+  }
+
+  #v-landing .hero .ln,
+  #v-landing .hero-description,
+  #v-landing .hero-actions,
+  #v-landing .walkthrough-visual.in :is(.mock-course, .mock-session-card, .mock-explanation) {
+    animation: orbit-arrive .76s cubic-bezier(.18,.78,.22,1) backwards;
+  }
+
+  #v-landing .hero .ln.soft,
+  #v-landing .walkthrough-visual.in .mock-course:nth-child(2) { animation-delay: .12s; }
+  #v-landing .hero-description,
+  #v-landing .walkthrough-visual.in :is(.mock-course:nth-child(3), h4 + .mock-session-card) { animation-delay: .24s; }
+  #v-landing .hero-actions,
+  #v-landing .walkthrough-visual.in :is(.mock-course:nth-child(4), .mock-session-card:last-child) { animation-delay: .36s; }
+  #v-landing .walkthrough-visual.in .mock-explanation { animation-delay: .55s; }
+
+  #v-landing .walkthrough-visual.in :is(.mock-progress i, .mock-topic b) {
+    transform-origin: left;
+    animation: orbit-fill 1s .18s cubic-bezier(.2,.7,.2,1) backwards;
+  }
+}
+
+@keyframes trace-orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes horizon-light {
+  from { transform: translateX(-13%) translateY(5px); opacity: .55; }
+  to { transform: translateX(13%) translateY(5px); }
+}
+@keyframes orbit-arrive { from { opacity: 0; transform: translateY(18px); } }
+@keyframes orbit-fill { from { transform: scaleX(0); } }

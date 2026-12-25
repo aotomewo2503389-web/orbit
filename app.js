@@ -136,6 +136,12 @@ async function loadBanks(){
     q.topic = q.topic || "General"; q.explain = q.explain || "";
     const code = String(q.course || "").toUpperCase();
     if(!code || loadedIds.has(String(q.id))) return;
+    // Ignore legacy rows and cached copies of the previous PHY211 bank.
+    if(code === "PHY211") {
+      if(!String(q.id).startsWith("PHY211-CURRENT-")) return;
+      pastQuestion = false;
+      q.source = "current_notes";
+    }
     q.pastQuestion = pastQuestion;
     loadedIds.add(String(q.id));
     (banks[code] = banks[code] || []).push(q);
@@ -304,6 +310,7 @@ function observeLanding(el){
   landingRevealObserver.observe(el);
 }
 document.querySelectorAll(".section-head h2, .statement h2, .statement p, .closing h2 span, .story, .university-tile, .course-tile").forEach(observeLanding);
+document.querySelectorAll("#v-landing .walkthrough-visual").forEach(observeLanding);
 document.querySelectorAll("[data-start]").forEach(button => button.addEventListener("click", event => {
   if(typeof navigator.vibrate === "function") navigator.vibrate(12);
   if(reduce) return;
@@ -383,7 +390,7 @@ function renderGrid(){
   $("grid").innerHTML = filteredCourses.length ? filteredCourses.map((c, i) => {
     const acc = courseAcc(c.code);
     const count = banks[c.code] ? banks[c.code].length : 0;
-    const st = count ? `${count} ${NOTE_BANK_COURSES.has(c.code) ? "practice questions" : "past questions"}` : "Sample set for now";
+    const st = count ? `${count} ${c.code === "PHY211" ? "questions from current notes" : NOTE_BANK_COURSES.has(c.code) ? "practice questions" : "past questions"}` : "Sample set for now";
     const details = [c.credits === undefined ? "" : `${c.credits} credits`, c.category || ""].filter(Boolean).join(" · ");
     return `<button class="ccard glass" data-code="${c.code}" style="animation-delay:${reduce ? 0 : i * 40}ms">${courseMark(c, "course-mark--large")}<strong>${c.code}</strong>${c.name ? `<span class="course-name">${esc(c.name)}</span>` : ""}${details ? `<span class="course-details">${esc(details)}</span>` : ""}<span class="st">${acc === null ? st : Math.round(acc * 100) + "% accuracy"}</span>${acc === null ? "" : `<div class="meter"><i style="width:${Math.round(acc * 100)}%;background:var(--ink)"></i></div>`}</button>`;
   }).join("") : `<p class="grid-empty">No ${esc(program)} ${esc(level)} courses match “${esc($("courseSearch").value.trim())}”.</p>`;
@@ -433,7 +440,7 @@ function openSheet(code){
     ? `${questionCount} ${NOTE_BANK_COURSES.has(code) ? "practice questions" : "past questions"}`
     : "Sample questions";
   const sourceOptions = [
-    ["all",NOTE_BANK_COURSES.has(code) ? "All questions" : "All"],
+    ["all",code === "PHY211" ? "Current notes" : NOTE_BANK_COURSES.has(code) ? "All questions" : "All"],
     ...(realBank[code] ? [["past","Past questions"]] : []),
     ["topic","A topic"]
   ];
