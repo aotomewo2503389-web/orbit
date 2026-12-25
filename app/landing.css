@@ -36,6 +36,33 @@ body.in-app {
   color: #f4f4f4;
 }
 
+/* Keep the shared navigation and sign-in panel on the same starfield palette. */
+body.in-app:has(:is(#v-signin, #v-boot):not([hidden])) {
+  color-scheme: dark;
+  --sky: #050505;
+  --ink: #f7f7f8;
+  --ink-2: #bebec5;
+  --violet: #eeeef2;
+  --bad: #ff9999;
+  --glass: rgba(19, 19, 22, .86);
+  --glass-strong: #29292e;
+  --line: rgba(255, 255, 255, .14);
+  --rim: rgba(255, 255, 255, .06);
+  --rim-low: transparent;
+  color: var(--ink);
+}
+
+body.in-app :is(#signinPanel, #bootPanel) .planet {
+  background: radial-gradient(circle at 32% 24%, #fafafa, #a0a0aa 39%, #393940 77%, #19191c);
+  box-shadow: 0 0 36px rgba(210, 210, 235, .14);
+}
+
+body.in-app #signinPanel .sub {
+  max-width: 50ch;
+  margin-inline: auto;
+  line-height: 1.55;
+}
+
 body.in-app .cosmos {
   display: block;
   background: #050505;
