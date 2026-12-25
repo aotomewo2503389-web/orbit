@@ -37,7 +37,7 @@ body.in-app {
 }
 
 /* Match the shared navigation to the active starfield view. */
-body.in-app:has(:is(#v-signin, #v-boot, #v-system):not([hidden])) {
+body.in-app:has(:is(#v-signin, #v-boot, #v-system, #v-course):not([hidden])) {
   color-scheme: dark;
   --sky: #050505;
   --ink: #f7f7f8;
@@ -53,10 +53,34 @@ body.in-app:has(:is(#v-signin, #v-boot, #v-system):not([hidden])) {
   color: var(--ink);
 }
 
+#v-course .glass,
+#v-course .course-practice-card,
 #v-system .ccard,
 #v-system .course-university,
 #v-system .course-search input {
   background: var(--glass);
+}
+
+#v-course .course-practice-card--feature {
+  background: linear-gradient(135deg, #303038, #19191e);
+  color: var(--ink);
+}
+
+#v-course .course-practice-card:is(:hover, :focus-visible) {
+  border-color: var(--ink-2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+}
+
+#v-course .seg {
+  background: var(--sky);
+}
+
+#v-course .seg .thumb {
+  background: var(--ink);
+}
+
+#v-course .seg button[aria-pressed="true"] {
+  color: var(--sky);
 }
 
 #v-system .course-search input::placeholder {
