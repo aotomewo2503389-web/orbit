@@ -14,6 +14,7 @@ export async function renderDedicatedCoursePage(code, api) {
 
   const sourceOptions = [
     ["all", code === "PHY211" ? "Current notes" : api.NOTE_BANK_COURSES.has(code) ? "All questions" : "All"],
+    ...(bank.some(q => q.source === "week1") ? [["week1","Week 1"]] : []),
     ...(api.realBank[code] ? [["past","Past questions"]] : []),
     ...(topics.length ? [["topic","A topic"]] : [])
   ];
@@ -38,7 +39,7 @@ export async function renderDedicatedCoursePage(code, api) {
     <header class="course-hero glass">
       <div class="course-hero-copy">
         <div class="course-university"><img src="/universities/covenant-university.jpeg" alt=""><span>Covenant University</span></div>
-        <p class="eyebrow">${api.esc(course.code)} · COURSE SPACE</p>
+        <p class="eyebrow">${api.esc(course.code)} · COURSE SPACE${api.isCarryover(code) ? " · Carryover" : ""}</p>
         <h1 class="course-title">${api.esc(course.name || "Course practice")}</h1>
         <p class="course-lede">${code === "PHY211" ? "Practise questions from your current PHY211 lecture notes on relativity, blackbody radiation and wave functions." : `A focused space for your ${api.esc(course.code)} revision. Choose a quick warm-up or shape a session around the way you want to study.`}</p>
         <button class="btn btn-primary course-warmup" type="button" data-course-start="warmup">Start 10-minute warm-up <span aria-hidden="true">↗</span></button>

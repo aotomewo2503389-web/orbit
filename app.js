@@ -2,7 +2,7 @@ import {SAMPLE, COURSES, COURSES_BY_PROGRAM_LEVEL, UNIVERSITY_LOGOS, LANDING_COU
 import {createOnboarding} from "./app/onboarding.js";
 import {createPracticeModule} from "./app/practice.js";
 
-const NOTE_BANK_COURSES = new Set(["MTH213","PHY211","GST211"]);
+const NOTE_BANK_COURSES = new Set(["MTH213","PHY211","GST211","PHY111"]);
 const LS_KEY = "orbit-cu-v2";
 let state = {onboard:null, courses:{}};
 const banks = {}; const realBank = {};
@@ -162,7 +162,7 @@ async function loadBanks(){
       if(!response.ok) throw new Error(`Question bank request failed (${response.status})`);
       const localQuestions = await response.json();
       if(!Array.isArray(localQuestions)) throw new Error(`${code} question bank must be a JSON array`);
-      localQuestions.forEach(q => addQuestion(q, false));
+      localQuestions.forEach(q => addQuestion(q, q?.source === "past"));
     }catch(e){ console.warn(`Orbit: couldn’t load the bundled ${code} question bank`, e); }
   }
 }
@@ -375,23 +375,28 @@ function comingSoonCard(program, level){
     <p>We’re preparing this course collection for Orbit. Check back soon for your courses.</p>
   </article>`;
 }
+function isCarryover(code){
+  const level = state.onboard?.level;
+  return code === "PHY111" && level && level !== "100 level";
+}
 function renderGrid(){
   $("sysHello").textContent = state.onboard && state.onboard.name ? `Welcome back, ${state.onboard.name}` : "Your courses";
   $("sysProgramTag").innerHTML = profileProgramTag();
   const program = state.onboard && state.onboard.program;
   const level = state.onboard && state.onboard.level;
-  const availableCodes = COURSES_BY_PROGRAM_LEVEL[program] && COURSES_BY_PROGRAM_LEVEL[program][level];
-  if(!availableCodes){
+  if(!program || !level){
     $("grid").innerHTML = comingSoonCard(program, level);
     return;
   }
-  const query = $("courseSearch").value.trim().toLocaleLowerCase();
-  const filteredCourses = COURSES.filter(c => availableCodes.includes(c.code) && `${c.code} ${c.name || ""} ${c.category || ""}`.toLocaleLowerCase().includes(query));
+  const availableCodes = new Set(COURSES_BY_PROGRAM_LEVEL[program]?.[level]);
+  availableCodes.add("PHY111");
+  const query = $("courseSearch").value.trim().toLocaleLowerCase().replace(/^phy\s+/, "phy");
+  const filteredCourses = COURSES.filter(c => availableCodes.has(c.code) && `${c.code} ${c.name || ""} ${c.category || ""} ${isCarryover(c.code) ? "carryover" : ""}`.toLocaleLowerCase().includes(query));
   $("grid").innerHTML = filteredCourses.length ? filteredCourses.map((c, i) => {
     const acc = courseAcc(c.code);
     const count = banks[c.code] ? banks[c.code].length : 0;
     const st = count ? `${count} ${c.code === "PHY211" ? "questions from current notes" : NOTE_BANK_COURSES.has(c.code) ? "practice questions" : "past questions"}` : "Sample set for now";
-    const details = [c.credits === undefined ? "" : `${c.credits} credits`, c.category || ""].filter(Boolean).join(" · ");
+    const details = [c.credits === undefined ? "" : `${c.credits} credits`, c.category || "", isCarryover(c.code) ? "Carryover" : ""].filter(Boolean).join(" · ");
     return `<button class="ccard glass" data-code="${c.code}" style="animation-delay:${reduce ? 0 : i * 40}ms">${courseMark(c, "course-mark--large")}<strong>${c.code}</strong>${c.name ? `<span class="course-name">${esc(c.name)}</span>` : ""}${details ? `<span class="course-details">${esc(details)}</span>` : ""}<span class="st">${acc === null ? st : Math.round(acc * 100) + "% accuracy"}</span>${acc === null ? "" : `<div class="meter"><i style="width:${Math.round(acc * 100)}%;background:var(--ink)"></i></div>`}</button>`;
   }).join("") : `<p class="grid-empty">No ${esc(program)} ${esc(level)} courses match “${esc($("courseSearch").value.trim())}”.</p>`;
   $("grid").querySelectorAll(".ccard").forEach(b => b.addEventListener("click", () => openCoursePage(b.dataset.code)));
@@ -412,7 +417,7 @@ $("courseSearch").addEventListener("input", renderGrid);
 async function renderCoursePage(code){
   const {renderDedicatedCoursePage} = await import("./app/course-page.js");
   await renderDedicatedCoursePage(code, {
-    $, COURSES, NOTE_BANK_COURSES, DIFFS, realBank, reduce,
+    $, COURSES, NOTE_BANK_COURSES, DIFFS, realBank, reduce, isCarryover,
     esc, prefsFor, bankFor, topicStats, courseAcc, weakTopics, courseMark, cs, save, seg, layoutThumbs,
     startSolo, openDuel: () => { duel = null; duelTab = "live"; go("v-duel"); }
   });
@@ -441,6 +446,7 @@ function openSheet(code){
     : "Sample questions";
   const sourceOptions = [
     ["all",code === "PHY211" ? "Current notes" : NOTE_BANK_COURSES.has(code) ? "All questions" : "All"],
+    ...(bankFor(code).some(q => q.source === "week1") ? [["week1","Week 1"]] : []),
     ...(realBank[code] ? [["past","Past questions"]] : []),
     ["topic","A topic"]
   ];

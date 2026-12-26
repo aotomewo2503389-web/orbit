@@ -10,6 +10,7 @@ export function createPracticeModule(api) {
   function buildSet(code, cfg){
     const bank = bankFor(code), random = cfg.seed != null ? rng(cfg.seed) : Math.random;
     let pool = bank;
+    if(cfg.source === "week1" && bank.some(q => q.source === "week1")) pool = bank.filter(q => q.source === "week1");
     if(cfg.source === "past") pool = realBank[code] ? banks[code].filter(q => q.pastQuestion !== false) : [];
     if(cfg.source === "topic" && cfg.topic) pool = pool.filter(q => q.topic === cfg.topic);
     if(cfg.focus === "weak"){
@@ -40,7 +41,7 @@ export function createPracticeModule(api) {
       ordered = matching.concat(ordered.filter(q => diffOf(q) !== wantedDifficulty));
     }
     const count = Math.min(cfg.count, ordered.length);
-    if(count < cfg.count && !note) note = `This course has ${count} questions so far, so the session is ${count} long.`;
+    if(count < cfg.count && !note) note = `Your selection contains ${count} questions, so the session is ${count} long.`;
     return {items:ordered.slice(0, count).map(q => ({q, opts:shuffleWith(q.options, random)})), note};
   }
 
@@ -64,6 +65,9 @@ export function createPracticeModule(api) {
     const item = session.items[session.i], count = session.items.length, saved = session.answers[session.i];
     const course = COURSES.find(entry => entry.code === session.code);
     $("practiceCourse").textContent = `${session.code} · ${course && course.name ? course.name : "Course practice"}`;
+    if(session.code === "PHY111" && item.q.course === session.code){
+      $("practiceCourse").textContent += item.q.pastQuestion ? " · Past question" : " · Week 1";
+    }
     $("practiceTitle").textContent = session.title;
     $("progBar").style.width = (session.i / count * 100) + "%";
     $("pqCount").textContent = `${session.i + 1} of ${count}`;
